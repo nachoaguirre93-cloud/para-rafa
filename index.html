@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hola Rafa 💌</title>
+<style>
+  :root { --rosa:#ff6b9d; --rosa2:#ffd1e0; --tinta:#3a1f2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family:'Trebuchet MS',system-ui,sans-serif;
+    background:linear-gradient(160deg,#fff0f5,#ffe0ec 60%,#ffd1e0); color:var(--tinta);
+    display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .paso { display:none; text-align:center; padding:24px; max-width:640px; width:100%; animation:entra .5s ease; }
+  .paso.activo { display:block; }
+  @keyframes entra { from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:none} }
+  h1 { font-size:clamp(2rem,7vw,3.4rem); margin:.2em 0; }
+  h2 { font-size:clamp(1.4rem,5vw,2rem); }
+  p { font-size:1.1rem; }
+  .corazon { font-size:4rem; animation:late 1.2s infinite; display:inline-block; }
+  @keyframes late { 50%{transform:scale(1.2)} }
+  button, .op { font:inherit; font-size:1.15rem; border:none; border-radius:999px; padding:14px 28px; cursor:pointer;
+    transition:transform .15s, box-shadow .15s; }
+  #si { background:var(--rosa); color:#fff; box-shadow:0 6px 18px #ff6b9d66; }
+  #si:hover { transform:scale(1.07); }
+  #no { background:#fff; color:var(--tinta); border:2px solid var(--rosa2); position:fixed; z-index:5;
+    transition:left .25s ease, top .25s ease; }
+  .botones { margin-top:30px; height:60px; }
+  .grilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-top:20px; }
+  .op { background:#fff; border-radius:18px; padding:18px; box-shadow:0 4px 14px #0001; text-align:center; }
+  .op:hover { transform:translateY(-4px); box-shadow:0 8px 20px #ff6b9d44; }
+  .op .emo { font-size:2.4rem; display:block; }
+  .op small { display:block; opacity:.7; margin-top:4px; font-size:.85rem; }
+  input { font:inherit; font-size:1.1rem; padding:12px; border-radius:12px; border:2px solid var(--rosa2); margin:8px; }
+  .siguiente { background:var(--rosa); color:#fff; margin-top:16px; }
+  .volver { background:none; color:var(--tinta); opacity:.6; font-size:.95rem; margin-top:10px; }
+  /* Carta */
+  #carta { position:fixed; left:50%; bottom:-340px; transform:translateX(-50%); width:min(92vw,380px);
+    background:#fffaf2; border-radius:14px 14px 0 0; box-shadow:0 -6px 30px #0003; padding:26px 22px 30px;
+    transition:bottom .5s cubic-bezier(.2,.9,.3,1.2); z-index:10; text-align:center; }
+  #carta::before { content:"💌"; position:absolute; top:-26px; left:50%; transform:translateX(-50%); font-size:2.6rem; }
+  #carta h3 { margin:.3em 0; }
+  #llamar { display:inline-block; margin-top:12px; background:var(--tinta); color:#fff; text-decoration:none;
+    padding:12px 24px; border-radius:999px; }
+  .resumen { background:#fff; border-radius:18px; padding:20px; margin:20px auto; box-shadow:0 4px 14px #0001; max-width:420px; text-align:left; line-height:1.8; }
+</style>
+</head>
+<body>
+
+<!-- 1. Pregunta -->
+<section class="paso activo" id="p1">
+  <span class="corazon">💗</span>
+  <h1>Hola Rafa</h1>
+  <h2>¿Quieres salir conmigo?</h2>
+  <div class="botones"><button id="si">Salgamos 😊</button></div>
+</section>
+<button id="no">No tengo ganas</button>
+
+<div id="carta">
+  <h3>Ok, si no quieres...</h3>
+  <p>dímelo a la cara 😏</p>
+  <a id="llamar" href="#" target="_top">📹 Dímelo a la cara</a><br><a id="llamarNormal" href="#" target="_top" style="font-size:.85rem;opacity:.7;color:inherit">o llámame normal 📞</a>
+</div>
+
+<!-- 2. Tipo de comida -->
+<section class="paso" id="p2">
+  <h1>¡Sabía! 🎉</h1>
+  <h2>¿Qué se te antoja comer?</h2>
+  <div class="grilla" id="comidas"></div>
+</section>
+
+<!-- 3. Lugar -->
+<section class="paso" id="p3">
+  <h2 id="tituloLugar">Elige el lugar</h2>
+  <div class="grilla" id="lugares"></div>
+  <button class="volver" onclick="ir('p2')">← cambiar comida</button>
+</section>
+
+<!-- 4. Fecha y hora -->
+<section class="paso" id="p4">
+  <h2>¿Cuándo nos vemos? 📅</h2>
+  <div><input type="date" id="fecha"><input type="time" id="hora" max="16:30"></div>
+  <p id="aviso" style="min-height:1.4em;font-size:.95rem"></p><p style="font-size:.85rem;opacity:.7">Hasta las 16:30 máximo, después trabajo 🙈</p>
+  <button class="siguiente" onclick="confirmar()">Listo ✨</button><br>
+  <button class="volver" onclick="ir('p3')">← cambiar lugar</button>
+</section>
+
+<!-- 5. Final -->
+<section class="paso" id="p5">
+  <span class="corazon">💖</span>
+  <h1>¡Nos vemos ese día!</h1>
+  <div class="resumen" id="resumen"></div>
+  <p>Saludos 😘<br>— Ignacio</p>
+</section>
+
+<script>
+// ====== EDITA AQUÍ ======
+const MI_TELEFONO = "+56989682840";
+const CORREO_IGNACIO = "nacho.aguirre93@gmail.com";
+const CORREO_RAFA = "rafaella.quilodran@gmail.com";
+const HORA_MAX = "16:30";   // Ignacio trabaja después
+// horario: [domingo, lunes, martes, miércoles, jueves, viernes, sábado] -> [abre, cierra] o null si cierra
+const D = (a,c)=>[a,c], todos = (a,c)=>Array(7).fill([a,c]);
+const COMIDAS = {
+  "Sushi": { emo:"🍣", lugares:[
+    {n:"Koala Sushi", dir:"José Tomás Ramos 56, Valparaíso", r:4.1, h:todos("11:00","23:59")},
+    {n:"Zaketumi", dir:"Jorge Kenrick 8, Valparaíso", r:4.3, h:[D("13:00","20:00"),null,D("13:00","21:00"),D("13:00","21:00"),D("13:00","22:00"),D("13:00","22:00"),D("13:00","22:00")]},
+    {n:"Kami Sushi", dir:"Av. Rodelillo 424, Valparaíso", r:4.7, h:todos("12:00","23:59")}
+  ]},
+  "Hamburguesas": { emo:"🍔", lugares:[
+    {n:"Ñamburger", dir:"Urriola 383, Cerro Alegre", r:4.6, h:todos("12:00","22:30")},
+    {n:"Fat Kid", dir:"Lautaro Rosas 450, Cerro Alegre", r:4.5, h:todos("13:00","22:30")},
+    {n:"La Pinto Burger Bar", dir:"Esmeralda 1151, Valparaíso", r:4.8, h:[null,null,D("13:00","21:30"),D("13:00","21:30"),D("13:00","21:30"),D("13:30","22:30"),D("13:30","22:30")]}
+  ]},
+  "Italiana": { emo:"🍝", lugares:[
+    {n:"Il Paparazzo", dir:"Papudo 424, Cerro Concepción", r:4.6, h:[D("12:30","20:00"),D("12:30","20:00"),null,D("12:30","17:00"),D("12:30","17:00"),D("12:30","22:00"),D("12:30","22:00")]},
+    {n:"Giardino Malandrino", dir:"Manzano 2, Valparaíso (jardín con vista)", r:4.6, h:[D("13:00","18:00"),null,...Array(5).fill(D("12:30","21:30"))]},
+    {n:"La Bruschetta", dir:"Urriola 688, Cerro Alegre", r:4.4, h:todos("12:00","20:00")}
+  ]},
+  "Mariscos": { emo:"🦐", lugares:[
+    {n:"Cocina Puerto", dir:"Almirante Montt 455, Cerro Alegre", r:4.6, h:todos("12:30","17:00")},
+    {n:"Gente de Mar", dir:"Monte Alegre 398, Cerro Alegre", r:4.5, h:[D("12:30","18:30"),null,null,null,D("12:30","18:30"),D("12:30","18:30"),D("12:30","18:30")]},
+    {n:"Tres Peces", dir:"Subida Concepción 261, Cerro Concepción", r:4.4, h:[D("12:30","16:00"),null,null,D("12:30","16:00"),D("12:30","16:00"),D("12:30","16:00"),D("12:30","16:00")]}
+  ]},
+  "Peruana": { emo:"🌶️", lugares:[
+    {n:"Nazca", dir:"Esmeralda 1103, Valparaíso", r:4.7, h:todos("12:30","22:00")},
+    {n:"Mitos y Sabores del Perú", dir:"Independencia 1720, Valparaíso", r:4.9, h:todos("12:30","20:00")},
+    {n:"Inkanato", dir:"Las Heras 593, Valparaíso", r:4.7, h:todos("12:00","22:30")}
+  ]},
+  "Café y brunch": { emo:"🍰", lugares:[
+    {n:"Café Entre Cerros", dir:"Almirante Montt 399, Cerro Alegre", r:4.5, h:[D("09:00","20:30"),D("08:30","19:30"),D("08:30","19:30"),D("08:30","19:30"),D("08:30","19:30"),D("08:30","20:00"),D("09:00","20:30")]},
+    {n:"María María", dir:"Beethoven 286, Cerro Alegre", r:4.6, h:[null,null,D("13:00","16:00"),D("13:00","16:30"),D("13:00","16:30"),D("13:00","16:30"),D("13:00","16:30")]},
+    {n:"La Morada Alegre", dir:"Lautaro Rosas 593, Cerro Alegre", r:4.5, h:todos("10:30","20:00")}
+  ]}
+};
+// ========================
+
+let eleccion = {};
+const $ = id => document.getElementById(id);
+function ir(id){ document.querySelectorAll('.paso').forEach(s=>s.classList.remove('activo')); $(id).classList.add('activo'); }
+
+const esApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+$('llamar').href = esApple ? "facetime:" + MI_TELEFONO : "tel:" + MI_TELEFONO;
+$('llamarNormal').href = "tel:" + MI_TELEFONO;
+['llamar','llamarNormal'].forEach(id => $(id).addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  try { window.top.location.href = $(id).href; } catch(_) { window.location.href = $(id).href; }
+}));
+
+// --- Botón que huye ---
+const no = $('no'), carta = $('carta'); let intentos = 0;
+function ubicarNoInicial(){
+  const r = $('si').getBoundingClientRect();
+  no.style.left = (r.right + 16) + 'px'; no.style.top = r.top + 'px';
+  if (r.right + 16 + no.offsetWidth > innerWidth) { no.style.left = (r.left) + 'px'; no.style.top = (r.bottom + 16) + 'px'; }
+}
+function huir(){
+  intentos++;
+  const m = 20, w = no.offsetWidth, h = no.offsetHeight;
+  const maxY = innerHeight * 0.55;            // no tapa la carta
+  let x, y, siR = $('si').getBoundingClientRect();
+  do { x = m + Math.random()*(innerWidth - w - 2*m); y = m + Math.random()*(maxY - h - m); }
+  while (x < siR.right+10 && x+w > siR.left-10 && y < siR.bottom+10 && y+h > siR.top-10);
+  no.style.left = x+'px'; no.style.top = y+'px';
+  // la carta se va abriendo con cada intento
+  const abierta = Math.min(intentos, 4) / 4;  // 4 intentos = carta completa
+  carta.style.bottom = (-340 + 340*abierta) + 'px';
+}
+document.addEventListener('mousemove', e => {
+  if (!$('p1').classList.contains('activo')) return;
+  const r = no.getBoundingClientRect();
+  const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+  const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+  if (Math.hypot(dx, dy) < 70) huir();
+});
+no.addEventListener('touchstart', e => { e.preventDefault(); huir(); }, {passive:false});
+no.addEventListener('click', e => { e.preventDefault(); huir(); });
+addEventListener('load', ubicarNoInicial); addEventListener('resize', ubicarNoInicial);
+
+// --- Sí ---
+$('si').onclick = () => { no.style.display='none'; carta.style.bottom='-340px'; ir('p2'); };
+
+// --- Comidas ---
+Object.entries(COMIDAS).forEach(([nombre, c]) => {
+  const b = document.createElement('button'); b.className='op';
+  b.innerHTML = `<span class="emo">${c.emo}</span>${nombre}`;
+  b.onclick = () => { eleccion.comida = nombre; mostrarLugares(); };
+  $('comidas').appendChild(b);
+});
+function mostrarLugares(){
+  const c = COMIDAS[eleccion.comida];
+  $('tituloLugar').textContent = `${c.emo} ¿Dónde comemos ${eleccion.comida.toLowerCase()}?`;
+  $('lugares').innerHTML = '';
+  c.lugares.forEach(l => {
+    const b = document.createElement('button'); b.className='op';
+    b.innerHTML = `<b>${l.n}</b><small>⭐ ${l.r} · ${l.dir}</small>`;
+    b.onclick = () => { eleccion.lugar = l; $('hora').value=''; $('aviso').textContent=''; ir('p4'); };
+    $('lugares').appendChild(b);
+  });
+  ir('p3');
+}
+
+// --- Fecha ---
+const hoy = new Date(); hoy.setMinutes(hoy.getMinutes()-hoy.getTimezoneOffset());
+$('fecha').min = hoy.toISOString().split('T')[0];
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function horarioDel(f){ const d=new Date(f+'T12:00').getDay(); return [d, eleccion.lugar.h[d]]; }
+function validar(){
+  const f=$('fecha').value, h=$('hora').value, av=$('aviso'); av.textContent='';
+  if(!f) return null;
+  const [d, hr] = horarioDel(f);
+  if(!hr || hr[0] > HORA_MAX){ av.textContent=`😕 ${eleccion.lugar.n} cierra los ${DIAS[d]}, elige otro día`; return null; }
+  const max = hr[1] < HORA_MAX ? hr[1] : HORA_MAX;
+  $('hora').min=hr[0]; $('hora').max=max;
+  if(!h){ av.textContent=`Ese día abre de ${hr[0]} a ${hr[1]} · puedes elegir entre ${hr[0]} y ${max}`; return null; }
+  if(h<hr[0] || h>max){ av.textContent=`⏰ Elige entre ${hr[0]} y ${max}`; return null; }
+  return {f,h};
+}
+$('fecha').addEventListener('change',validar); $('hora').addEventListener('change',validar);
+
+async function confirmar(){
+  const v=validar(); if(!v){ if(!$('fecha').value) $('aviso').textContent='Elige una fecha 🙏'; return; }
+  const l=eleccion.lugar;
+  const fechaTxt = new Date(v.f+'T'+v.h).toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.n+' '+l.dir);
+  $('resumen').innerHTML = `🍽️ <b>Comida:</b> ${eleccion.comida}<br>📍 <b>Lugar:</b> ${l.n}<br><small>${l.dir} · <a href="${maps}" target="_blank">ver mapa</a></small><br>📅 <b>Día:</b> ${fechaTxt}<br>⏰ <b>Hora:</b> ${v.h}<br><span id="estadoCorreo" style="font-size:.9rem;opacity:.75">📧 Enviando confirmación...</span>`;
+  ir('p5');
+  const texto=`¡Cita confirmada! 💖\n\nComida: ${eleccion.comida}\nLugar: ${l.n}\nDirección: ${l.dir}\nMapa: ${maps}\nDía: ${fechaTxt}\nHora: ${v.h}\n\nNos vemos ese día. Saludos,\nIgnacio`;
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+CORREO_IGNACIO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'💖 Cita con Rafa: '+fechaTxt+' '+v.h,_cc:CORREO_RAFA,_template:'box',_captcha:'false',
+        Comida:eleccion.comida,Lugar:l.n,Direccion:l.dir,Mapa:maps,Dia:fechaTxt,Hora:v.h,Mensaje:'Nos vemos ese día. Saludos, Ignacio'})});
+    const j=await r.json(); if(!(j.success===true||j.success==='true')) throw 0;
+    $('estadoCorreo').textContent='📧 Te mandé la confirmación a tu correo ✔️';
+  }catch(e){
+    const m=`mailto:${CORREO_RAFA},${CORREO_IGNACIO}?subject=${encodeURIComponent('Nuestra cita 💖')}&body=${encodeURIComponent(texto.replace(/\\n/g,'\n'))}`;
+    $('estadoCorreo').innerHTML=`<a href="${m}">📧 Toca aquí para enviarnos la confirmación</a>`;
+  }
+}
+</script>
+</body>
+</html>
