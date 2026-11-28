@@ -86,7 +86,7 @@
 <section class="paso" id="p4">
   <h2>cuando nos vemos? 📅</h2>
   <div><input type="date" id="fecha"><input type="time" id="hora" max="16:30"></div>
-  <p id="aviso" style="min-height:1.4em;font-size:.95rem"></p><p style="font-size:.85rem;opacity:.7">de jueves a domingo y antes de las 4:30 xq dps trabajo 🫩</p>
+  <p id="aviso" style="min-height:1.4em;font-size:.95rem"></p><p style="font-size:.85rem;opacity:.7">antes de las 4:30 xq dps trabajo 🫩<br>(mesapanba abre de jueves a domingo)</p>
   <button class="siguiente" onclick="confirmar()">listo ✨</button><br>
   <button class="volver" onclick="ir('p3')">← cambiar lugar</button><br><button class="volver noPuedo" onclick="noPuedo()">no puedo ir a mesapanba 🥺</button>
 </section>
@@ -232,7 +232,7 @@ function validar(){
   const f=$('fecha').value, h=$('hora').value, av=$('aviso'); av.textContent='';
   if(!f) return null;
   const [d, hr] = horarioDel(f);
-  if(d>=1 && d<=3){ av.textContent=`ese dia no abren 🤨 elige de jueves a domingo`; $('fecha').value=''; return null; }
+  if(eleccion.lugar.n===ELEGIDO_LUGAR && d>=1 && d<=3){ av.textContent=`ese dia no abren 🤨 elige de jueves a domingo`; $('fecha').value=''; return null; }
   if(!hr || hr[0] > HORA_MAX){ av.textContent=`los ${DIAS[d]} ta cerrao 🤨 elige otro dia`; return null; }
   const max = hr[1] < HORA_MAX ? hr[1] : HORA_MAX;
   $('hora').min=hr[0]; $('hora').max=max;
