@@ -64,14 +64,14 @@
 <button id="no">no tengo ganas</button>
 
 <div id="carta">
-  <img src="stk/551e665a.jpg" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:16px;margin-top:8px"><h3>ok si no keres...</h3>
+  <img src="s_551e665a.jpg" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:16px;margin-top:8px"><h3>ok si no keres...</h3>
   <p>dimelo a la cara 🤨</p>
   <a id="llamar" href="#" target="_top">📹 dimelo a la cara</a><br><a id="llamarNormal" href="#" target="_top" style="font-size:.85rem;opacity:.7;color:inherit">o llamame normal nomas 📞</a>
 </div>
 
 <!-- 2. Tipo de comida -->
 <section class="paso" id="p2">
-  <img src="stk/86e2c4bb.webp" alt="" style="width:120px;height:120px;object-fit:contain;display:block;margin:0 auto 6px"><h1>SABIAAA 😋</h1>
+  <img src="s_86e2c4bb.webp" alt="" style="width:120px;height:120px;object-fit:contain;display:block;margin:0 auto 6px"><h1>SABIAAA 😋</h1>
   <h2>q se te antoja comer</h2>
   <div class="grilla" id="comidas"></div>
 </section>
@@ -94,14 +94,14 @@
 
 <!-- 5. Final -->
 <section class="paso" id="p5">
-  <img src="stk/6daf6e72.webp" alt="" style="width:120px;height:120px;object-fit:contain;display:inline-block;margin:0 4px 6px"><img src="stk/e81bad7d.webp" alt="" style="width:120px;height:120px;object-fit:contain;display:inline-block;margin:0 4px 6px">
+  <img src="s_6daf6e72.webp" alt="" style="width:120px;height:120px;object-fit:contain;display:inline-block;margin:0 4px 6px"><img src="s_e81bad7d.webp" alt="" style="width:120px;height:120px;object-fit:contain;display:inline-block;margin:0 4px 6px">
   <h1>SEEEE nos vemos ese dia 🫪</h1>
   <p style="font-size:1.15rem;background:#fff;border-radius:16px;padding:12px 16px;display:inline-block;box-shadow:0 4px 14px #0001">gracias x contestar estas preguntas 🫶<br><b>hay un regalo pa ti en el velador 🎁</b></p>
   <div class="resumen" id="resumen"></div>
   <p>saludos 😋<br>— ignacio</p>
 </section>
 
-<div id="toast"><img id="gatoT" src="stk/551e665a.jpg" alt=""><span id="toastTxt"></span></div>
+<div id="toast"><img id="gatoT" src="s_551e665a.jpg" alt=""><span id="toastTxt"></span></div>
 <script>
 // ====== EDITA AQUÍ ======
 const MI_TELEFONO = "+56989682840";
@@ -156,10 +156,10 @@ function avisar(titulo, texto){
 avisar('rafa abrio la pagina','esta viendo la invitacion 👀');
 function bien(){ const t=$('toast'); const b=BUENAS[Math.floor(Math.random()*BUENAS.length)]; $('gatoT').src=b[0]||STK_LIKE; $('toastTxt').textContent=b[1]; t.classList.add('ver'); clearTimeout(tToast); tToast=setTimeout(()=>t.classList.remove('ver'),1600); }
 function noPuedo(){ libre=true; document.querySelectorAll('.op.descartada').forEach(b=>b.classList.remove('descartada')); document.querySelectorAll('.noPuedo').forEach(b=>b.style.display='none'); const t=$('toast'); $('gatoT').src=STK_TRISTE[1]; $('toastTxt').textContent='ta bien 🥺 elige lo q quieras'; t.classList.add('ver'); clearTimeout(tToast); tToast=setTimeout(()=>t.classList.remove('ver'),2200); ir('p2'); }
-const STK_TRISTE=['stk/551e665a.jpg','stk/72cbf965.webp','stk/78e2b4df.webp','stk/3eb517df.webp'];
-const BUENAS=[[null,'eso 👍'],[null,'asi me gusta 👍'],['stk/192ea8b5.webp','eso po 🤙'],['stk/e81bad7d.webp','SEEEE 💃'],['stk/1f5d8d44.webp','q feliz me hiciste'],['stk/4fe7c2d3.webp','te fascina, aceptalo']];
-const STK_LIKE='stk/7299540d.webp';
-const REACC=[[STK_TRISTE[0],'mmm no se rafaella 🤨'],[STK_TRISTE[1],'piensalo bn 🥺'],[STK_TRISTE[2],'tengo un presentimiento con el brunch ☕'],[STK_TRISTE[3],'no me odies y elige mesapanba 🫪'],['stk/986345d7.webp','nuh uh 🙅'],['stk/986345d7.webp','esa no rafaella'],['stk/061a1731.webp','x favor rafaella elige brunch 🥺'],['stk/061a1731.webp','porfis porfis mesapanba'],['stk/6640f924.webp','me estas estresando rafaella'],['stk/6640f924.webp','q te cuesta elegir lo correcto'],['stk/efcf8267.webp','y yo q?? 👉 elige mesapanba'],['stk/efcf8267.webp','replanteatelo po'],['stk/449a7095.webp','q dijiste rafaella 😳'],['stk/449a7095.webp','no puedo creer q elegiste eso'],['stk/4fe7c2d3.webp','aceptalo, quieres brunch conmigo'],['stk/4fe7c2d3.webp','aceptalo 🫪']];
+const STK_TRISTE=['s_551e665a.jpg','s_72cbf965.webp','s_78e2b4df.webp','s_3eb517df.webp'];
+const BUENAS=[[null,'eso 👍'],[null,'asi me gusta 👍'],['s_192ea8b5.webp','eso po 🤙'],['s_e81bad7d.webp','SEEEE 💃'],['s_1f5d8d44.webp','q feliz me hiciste'],['s_4fe7c2d3.webp','te fascina, aceptalo']];
+const STK_LIKE='s_7299540d.webp';
+const REACC=[[STK_TRISTE[0],'mmm no se rafaella 🤨'],[STK_TRISTE[1],'piensalo bn 🥺'],[STK_TRISTE[2],'tengo un presentimiento con el brunch ☕'],[STK_TRISTE[3],'no me odies y elige mesapanba 🫪'],['s_986345d7.webp','nuh uh 🙅'],['s_986345d7.webp','esa no rafaella'],['s_061a1731.webp','x favor rafaella elige brunch 🥺'],['s_061a1731.webp','porfis porfis mesapanba'],['s_6640f924.webp','me estas estresando rafaella'],['s_6640f924.webp','q te cuesta elegir lo correcto'],['s_efcf8267.webp','y yo q?? 👉 elige mesapanba'],['s_efcf8267.webp','replanteatelo po'],['s_449a7095.webp','q dijiste rafaella 😳'],['s_449a7095.webp','no puedo creer q elegiste eso'],['s_4fe7c2d3.webp','aceptalo, quieres brunch conmigo'],['s_4fe7c2d3.webp','aceptalo 🫪']];
 function replantea(b){
   b.classList.remove('tiembla'); void b.offsetWidth; b.classList.add('tiembla','descartada');
   const t=$('toast'); let k; do{ k=Math.floor(Math.random()*REACC.length); }while(k===window._ultK && REACC.length>1); window._ultK=k; $('gatoT').src=REACC[k][0]; $('toastTxt').textContent=REACC[k][1]; nRep++; t.classList.add('ver');
