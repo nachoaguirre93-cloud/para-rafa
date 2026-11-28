@@ -158,8 +158,9 @@ function bien(){ const t=$('toast'); const b=BUENAS[Math.floor(Math.random()*BUE
 function noPuedo(){ libre=true; document.querySelectorAll('.op.descartada').forEach(b=>b.classList.remove('descartada')); document.querySelectorAll('.noPuedo').forEach(b=>b.style.display='none'); const t=$('toast'); $('gatoT').src=STK_TRISTE[1]; $('toastTxt').textContent='ta bien 🥺 elige lo q quieras'; t.classList.add('ver'); clearTimeout(tToast); tToast=setTimeout(()=>t.classList.remove('ver'),2200); ir('p2'); }
 const STK_TRISTE=['s_551e665a.jpg','s_72cbf965.webp','s_78e2b4df.webp','s_3eb517df.webp'];
 const BUENAS=[[null,'eso 👍'],[null,'asi me gusta 👍'],['s_192ea8b5.webp','eso po 🤙'],['s_e81bad7d.webp','SEEEE 💃'],['s_1f5d8d44.webp','q feliz me hiciste'],['s_4fe7c2d3.webp','te fascina, aceptalo']];
+const STK_RAPTO='s_061a1731.webp';
 const STK_LIKE='s_7299540d.webp';
-const REACC=[[STK_TRISTE[0],'mmm no se rafaella 🤨'],[STK_TRISTE[1],'piensalo bn 🥺'],[STK_TRISTE[2],'tengo un presentimiento con el brunch ☕'],[STK_TRISTE[3],'no me odies y elige mesapanba 🫪'],['s_986345d7.webp','nuh uh 🙅'],['s_986345d7.webp','esa no rafaella'],['s_061a1731.webp','x favor rafaella elige brunch 🥺'],['s_061a1731.webp','porfis porfis mesapanba'],['s_6640f924.webp','me estas estresando rafaella'],['s_6640f924.webp','q te cuesta elegir lo correcto'],['s_efcf8267.webp','y yo q?? 👉 elige mesapanba'],['s_efcf8267.webp','replanteatelo po'],['s_449a7095.webp','q dijiste rafaella 😳'],['s_449a7095.webp','no puedo creer q elegiste eso'],['s_4fe7c2d3.webp','aceptalo, quieres brunch conmigo'],['s_4fe7c2d3.webp','aceptalo 🫪']];
+const REACC=[[STK_TRISTE[0],'mmm no se rafaella 🤨'],[STK_TRISTE[1],'piensalo bn 🥺'],[STK_TRISTE[2],'tengo un presentimiento con el brunch ☕'],[STK_TRISTE[3],'no me odies y elige mesapanba 🫪'],['s_986345d7.webp','nuh uh 🙅'],['s_986345d7.webp','esa no rafaella'],['s_061a1731.webp','te voy a llevar a mesapanba quieras o no 🫪'],['s_061a1731.webp','vamos al brunch y no se discute'],['s_6640f924.webp','me estas estresando rafaella'],['s_6640f924.webp','q te cuesta elegir lo correcto'],['s_efcf8267.webp','y yo q?? 👉 elige mesapanba'],['s_efcf8267.webp','replanteatelo po'],['s_449a7095.webp','q dijiste rafaella 😳'],['s_449a7095.webp','no puedo creer q elegiste eso'],['s_4fe7c2d3.webp','aceptalo, quieres brunch conmigo'],['s_4fe7c2d3.webp','aceptalo 🫪']];
 function replantea(b){
   b.classList.remove('tiembla'); void b.offsetWidth; b.classList.add('tiembla','descartada');
   const t=$('toast'); let k; do{ k=Math.floor(Math.random()*REACC.length); }while(k===window._ultK && REACC.length>1); window._ultK=k; $('gatoT').src=REACC[k][0]; $('toastTxt').textContent=REACC[k][1]; nRep++; t.classList.add('ver');
@@ -242,6 +243,7 @@ function horarioDel(f){ const d=new Date(f+'T12:00').getDay(); return [d, elecci
 function validar(){
   const f=$('fecha').value, h=$('hora').value, av=$('aviso'); av.textContent='';
   if(!f) return null;
+  if(f > '2026-12-06'){ $('fecha').value=''; $('aviso').textContent=''; const t=$('toast'); $('gatoT').src=STK_RAPTO; $('toastTxt').textContent='eso ya es el proximo año, queda pa rato 🙄 elige antes del 6 de diciembre'; t.classList.add('ver'); clearTimeout(tToast); tToast=setTimeout(()=>t.classList.remove('ver'),2600); return null; }
   const [d, hr] = horarioDel(f);
   if(eleccion.lugar.n===ELEGIDO_LUGAR && d>=1 && d<=3){ av.textContent=`ese dia no abren 🤨 elige de jueves a domingo`; $('fecha').value=''; return null; }
   if(!hr || hr[0] > HORA_MAX){ av.textContent=`los ${DIAS[d]} ta cerrao 🤨 elige otro dia`; return null; }
