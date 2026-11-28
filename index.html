@@ -181,7 +181,8 @@ function huir(){
   const H = carta.offsetHeight + 30;
   carta.style.bottom = (-H + H*abierta) + 'px';
   // sube la pregunta para que "salgamos" nunca quede bajo la carta
-  const visible = H*abierta, sb = $('si').getBoundingClientRect().bottom - ($('p1')._dy||0);
+  if($('p1')._base==null) $('p1')._base = $('si').getBoundingClientRect().bottom;
+  const visible = H*abierta, sb = $('p1')._base;
   const dy = -Math.max(0, sb - (innerHeight - visible) + 20);
   $('p1')._dy = dy; $('p1').style.transform = `translateY(${dy}px)`; $('p1').style.transition='transform .5s';
 }
