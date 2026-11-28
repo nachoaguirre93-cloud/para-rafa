@@ -42,6 +42,11 @@
   #llamar { display:inline-block; margin-top:12px; background:var(--tinta); color:#fff; text-decoration:none;
     padding:12px 24px; border-radius:999px; }
   .resumen { background:#fff; border-radius:18px; padding:20px; margin:20px auto; box-shadow:0 4px 14px #0001; max-width:420px; text-align:left; line-height:1.8; }
+.op.descartada{opacity:.35;text-decoration:line-through;}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:999px;transition:transform .35s;z-index:20;font-size:1rem;max-width:90vw;text-align:center}
+#toast.ver{transform:translate(-50%,0)}
+@keyframes tiembla{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tiembla{animation:tiembla .3s 2}
 </style>
 </head>
 <body>
@@ -49,22 +54,22 @@
 <!-- 1. Pregunta -->
 <section class="paso activo" id="p1">
   <span class="corazon">💗</span>
-  <h1>Hola Rafa</h1>
-  <h2>¿Quieres salir conmigo?</h2>
-  <div class="botones"><button id="si">Salgamos 😊</button></div>
+  <h1>ola rafa</h1>
+  <h2>qeres salir conmigo? 🫪</h2>
+  <div class="botones"><button id="si">salgamos 😊</button></div>
 </section>
-<button id="no">No tengo ganas</button>
+<button id="no">no tengo ganas</button>
 
 <div id="carta">
-  <h3>Ok, si no quieres...</h3>
-  <p>dímelo a la cara 😏</p>
-  <a id="llamar" href="#" target="_top">📹 Dímelo a la cara</a><br><a id="llamarNormal" href="#" target="_top" style="font-size:.85rem;opacity:.7;color:inherit">o llámame normal 📞</a>
+  <h3>ok si no keres...</h3>
+  <p>dimelo a la cara po 🤨</p>
+  <a id="llamar" href="#" target="_top">📹 dimelo a la cara</a><br><a id="llamarNormal" href="#" target="_top" style="font-size:.85rem;opacity:.7;color:inherit">o llamame normal nomas 📞</a>
 </div>
 
 <!-- 2. Tipo de comida -->
 <section class="paso" id="p2">
-  <h1>¡Sabía! 🎉</h1>
-  <h2>¿Qué se te antoja comer?</h2>
+  <h1>SABIAAA 😋</h1>
+  <h2>q se te antoja comer</h2>
   <div class="grilla" id="comidas"></div>
 </section>
 
@@ -77,26 +82,25 @@
 
 <!-- 4. Fecha y hora -->
 <section class="paso" id="p4">
-  <h2>¿Cuándo nos vemos? 📅</h2>
+  <h2>cuando nos vemos? 📅</h2>
   <div><input type="date" id="fecha"><input type="time" id="hora" max="16:30"></div>
-  <p id="aviso" style="min-height:1.4em;font-size:.95rem"></p><p style="font-size:.85rem;opacity:.7">Hasta las 16:30 máximo, después trabajo 🙈</p>
-  <button class="siguiente" onclick="confirmar()">Listo ✨</button><br>
+  <p id="aviso" style="min-height:1.4em;font-size:.95rem"></p><p style="font-size:.85rem;opacity:.7">de jueves a domingo y antes de las 4:30 xq dps trabajo 🫩</p>
+  <button class="siguiente" onclick="confirmar()">listo ✨</button><br>
   <button class="volver" onclick="ir('p3')">← cambiar lugar</button>
 </section>
 
 <!-- 5. Final -->
 <section class="paso" id="p5">
   <span class="corazon">💖</span>
-  <h1>¡Nos vemos ese día!</h1>
+  <h1>SEEEE nos vemos ese dia 🫪</h1>
   <div class="resumen" id="resumen"></div>
-  <p>Saludos 😘<br>— Ignacio</p>
+  <p>saludos 😋<br>— ignacio</p>
 </section>
 
+<div id="toast"></div>
 <script>
 // ====== EDITA AQUÍ ======
 const MI_TELEFONO = "+56989682840";
-const CORREO_IGNACIO = "nacho.aguirre93@gmail.com";
-const CORREO_RAFA = "rafaella.quilodran@gmail.com";
 const HORA_MAX = "16:30";   // Ignacio trabaja después
 // horario: [domingo, lunes, martes, miércoles, jueves, viernes, sábado] -> [abre, cierra] o null si cierra
 const D = (a,c)=>[a,c], todos = (a,c)=>Array(7).fill([a,c]);
@@ -127,15 +131,24 @@ const COMIDAS = {
     {n:"Inkanato", dir:"Las Heras 593, Valparaíso", r:4.7, h:todos("12:00","22:30")}
   ]},
   "Café y brunch": { emo:"🍰", lugares:[
+    {n:"mesapanBa", dir:"Papudo 427, Cerro Concepción (vista al mar)", r:4.8, h:[D("11:00","19:00"),null,null,null,D("11:00","20:00"),D("10:00","22:00"),D("10:00","20:00")]},
     {n:"Café Entre Cerros", dir:"Almirante Montt 399, Cerro Alegre", r:4.5, h:[D("09:00","20:30"),D("08:30","19:30"),D("08:30","19:30"),D("08:30","19:30"),D("08:30","19:30"),D("08:30","20:00"),D("09:00","20:30")]},
     {n:"María María", dir:"Beethoven 286, Cerro Alegre", r:4.6, h:[null,null,D("13:00","16:00"),D("13:00","16:30"),D("13:00","16:30"),D("13:00","16:30"),D("13:00","16:30")]},
     {n:"La Morada Alegre", dir:"Lautaro Rosas 593, Cerro Alegre", r:4.5, h:todos("10:30","20:00")}
   ]}
 };
+const ELEGIDA_COMIDA = "Café y brunch", ELEGIDO_LUGAR = "mesapanBa";
+const REPLANTEA = ["mmm no se rafaella 🤨","replanteatelo po","esa no","piensalo bn","AJSJAJ no","q te cuesta elegir lo correcto","tengo un presentimiento con el brunch ☕","x favor rafaella","no me odies y elige mesapanba 🫪"];
 // ========================
 
 let eleccion = {};
 const $ = id => document.getElementById(id);
+let nRep=0, tToast;
+function replantea(b){
+  b.classList.remove('tiembla'); void b.offsetWidth; b.classList.add('tiembla','descartada');
+  const t=$('toast'); t.textContent=REPLANTEA[nRep++ % REPLANTEA.length]; t.classList.add('ver');
+  clearTimeout(tToast); tToast=setTimeout(()=>t.classList.remove('ver'),1800);
+}
 function ir(id){ document.querySelectorAll('.paso').forEach(s=>s.classList.remove('activo')); $(id).classList.add('activo'); }
 
 const esApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
@@ -183,17 +196,17 @@ $('si').onclick = () => { no.style.display='none'; carta.style.bottom='-340px'; 
 Object.entries(COMIDAS).forEach(([nombre, c]) => {
   const b = document.createElement('button'); b.className='op';
   b.innerHTML = `<span class="emo">${c.emo}</span>${nombre}`;
-  b.onclick = () => { eleccion.comida = nombre; mostrarLugares(); };
+  b.onclick = () => { if(nombre!==ELEGIDA_COMIDA) return replantea(b); eleccion.comida = nombre; mostrarLugares(); };
   $('comidas').appendChild(b);
 });
 function mostrarLugares(){
   const c = COMIDAS[eleccion.comida];
-  $('tituloLugar').textContent = `${c.emo} ¿Dónde comemos ${eleccion.comida.toLowerCase()}?`;
+  $('tituloLugar').textContent = `${c.emo} donde comemos?`;
   $('lugares').innerHTML = '';
   c.lugares.forEach(l => {
     const b = document.createElement('button'); b.className='op';
     b.innerHTML = `<b>${l.n}</b><small>⭐ ${l.r} · ${l.dir}</small>`;
-    b.onclick = () => { eleccion.lugar = l; $('hora').value=''; $('aviso').textContent=''; ir('p4'); };
+    b.onclick = () => { if(l.n!==ELEGIDO_LUGAR) return replantea(b); eleccion.lugar = l; $('hora').value=''; $('aviso').textContent=''; ir('p4'); };
     $('lugares').appendChild(b);
   });
   ir('p3');
@@ -208,33 +221,34 @@ function validar(){
   const f=$('fecha').value, h=$('hora').value, av=$('aviso'); av.textContent='';
   if(!f) return null;
   const [d, hr] = horarioDel(f);
-  if(!hr || hr[0] > HORA_MAX){ av.textContent=`😕 ${eleccion.lugar.n} cierra los ${DIAS[d]}, elige otro día`; return null; }
+  if(d>=1 && d<=3){ av.textContent=`ese dia no abren 🤨 elige de jueves a domingo`; $('fecha').value=''; return null; }
+  if(!hr || hr[0] > HORA_MAX){ av.textContent=`los ${DIAS[d]} ta cerrao 🤨 elige otro dia`; return null; }
   const max = hr[1] < HORA_MAX ? hr[1] : HORA_MAX;
   $('hora').min=hr[0]; $('hora').max=max;
-  if(!h){ av.textContent=`Ese día abre de ${hr[0]} a ${hr[1]} · puedes elegir entre ${hr[0]} y ${max}`; return null; }
-  if(h<hr[0] || h>max){ av.textContent=`⏰ Elige entre ${hr[0]} y ${max}`; return null; }
+  if(!h){ av.textContent=`ese dia puedes entre las ${hr[0]} y las ${max}`; return null; }
+  if(h<hr[0] || h>max){ av.textContent=`entre las ${hr[0]} y las ${max} po ⏰`; return null; }
   return {f,h};
 }
 $('fecha').addEventListener('change',validar); $('hora').addEventListener('change',validar);
 
-async function confirmar(){
-  const v=validar(); if(!v){ if(!$('fecha').value) $('aviso').textContent='Elige una fecha 🙏'; return; }
+function confirmar(){
+  const v=validar(); if(!v){ if(!$('fecha').value) $('aviso').textContent='elige un dia po 🙏'; return; }
   const l=eleccion.lugar;
   const fechaTxt = new Date(v.f+'T'+v.h).toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.n+' '+l.dir);
-  $('resumen').innerHTML = `🍽️ <b>Comida:</b> ${eleccion.comida}<br>📍 <b>Lugar:</b> ${l.n}<br><small>${l.dir} · <a href="${maps}" target="_blank">ver mapa</a></small><br>📅 <b>Día:</b> ${fechaTxt}<br>⏰ <b>Hora:</b> ${v.h}<br><span id="estadoCorreo" style="font-size:.9rem;opacity:.75">📧 Enviando confirmación...</span>`;
+  $('resumen').innerHTML = `🍽️ <b>Comida:</b> ${eleccion.comida}<br>📍 <b>Lugar:</b> ${l.n}<br><small>${l.dir} · <a href="${maps}" target="_blank">ver mapa</a></small><br>📅 <b>Día:</b> ${fechaTxt}<br>⏰ <b>Hora:</b> ${v.h}`;
+  $('resumen').insertAdjacentHTML('afterend', `<button class="siguiente" id="btnCal">📅 guardalo en tu calendario pa q no se te olvide</button><br><a id="gcal" target="_blank" style="font-size:.85rem;opacity:.7;color:inherit">o en google calendar</a>`);
   ir('p5');
-  const texto=`¡Cita confirmada! 💖\n\nComida: ${eleccion.comida}\nLugar: ${l.n}\nDirección: ${l.dir}\nMapa: ${maps}\nDía: ${fechaTxt}\nHora: ${v.h}\n\nNos vemos ese día. Saludos,\nIgnacio`;
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/'+CORREO_IGNACIO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:'💖 Cita con Rafa: '+fechaTxt+' '+v.h,_cc:CORREO_RAFA,_template:'box',_captcha:'false',
-        Comida:eleccion.comida,Lugar:l.n,Direccion:l.dir,Mapa:maps,Dia:fechaTxt,Hora:v.h,Mensaje:'Nos vemos ese día. Saludos, Ignacio'})});
-    const j=await r.json(); if(!(j.success===true||j.success==='true')) throw 0;
-    $('estadoCorreo').textContent='📧 Te mandé la confirmación a tu correo ✔️';
-  }catch(e){
-    const m=`mailto:${CORREO_RAFA},${CORREO_IGNACIO}?subject=${encodeURIComponent('Nuestra cita 💖')}&body=${encodeURIComponent(texto.replace(/\\n/g,'\n'))}`;
-    $('estadoCorreo').innerHTML=`<a href="${m}">📧 Toca aquí para enviarnos la confirmación</a>`;
-  }
+  const ini=new Date(v.f+'T'+v.h), fin=new Date(ini.getTime()+2*3600e3);
+  const fmt=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const titulo='brunch con el ignacio 🫪 – '+l.n, desc='Comida: '+eleccion.comida+' · Mapa: '+maps;
+  const esc=t=>t.replace(/([,;\\])/g,'\\$1');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//para-rafa//ES','BEGIN:VEVENT','UID:'+Date.now()+'@para-rafa',
+    'DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(ini),'DTEND:'+fmt(fin),'SUMMARY:'+esc(titulo),
+    'LOCATION:'+esc(l.n+', '+l.dir),'DESCRIPTION:'+esc(desc),'URL:'+maps,
+    'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+esc(titulo),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  $('btnCal').onclick=()=>{ window.location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics); };
+  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(titulo)+'&dates='+fmt(ini)+'/'+fmt(fin)+'&location='+encodeURIComponent(l.n+', '+l.dir)+'&details='+encodeURIComponent(desc);
 }
 </script>
 </body>
